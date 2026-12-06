@@ -1,3 +1,4 @@
+'''yaml
 name: HTML Website CI
 
 on:
@@ -23,3 +24,4 @@ jobs:
 
       - name: Display success message
         run: echo "CI workflow completed successfully!"
+        '''
