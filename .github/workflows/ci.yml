@@ -1,27 +1,25 @@
-'''yml
-name: HTML Website Cl
+name: HTML Website CI
 
 on:
-push:
-branches:
-- main
-pull_request:
-branches:
-- main
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
 
 jobs:
-check-html:
-runs-on:ubuntu-latest
+  check-html:
+    runs-on: ubuntu-latest
 
-steps:
-- name: Checkout respository 
-users: actions/checkout@v4
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-- name: Check HTML file
-run:
-test: - f index.html
-echo "Success! index.html exists."
+      - name: Check HTML file
+        run: |
+          test -f index.html
+          echo "Success! index.html exists."
 
-- name: Display success message 
-run: echo "CI workflow completed successfully!"
-'''
+      - name: Display success message
+        run: echo "CI workflow completed successfully!"
